@@ -1,0 +1,160 @@
+PROJECT: LIME FOR TEXT
+================================================================================
+
+1. DATASET INFORMATION
+Cleaned reviews: 49578
+Training reviews: 39662
+Testing reviews: 9916
+
+2. CROSS-VALIDATION RESULTS
+              Model  Accuracy  Precision   Recall       F1  ROC_AUC   F1_STD  Time_seconds
+Logistic Regression  0.902879   0.895354 0.913238 0.904200 0.965570 0.002078    257.235355
+         Linear SVM  0.900358   0.896206 0.906456 0.901295 0.963572 0.002654    314.531417
+        Naive Bayes  0.875397   0.870143 0.883597 0.876812 0.947008 0.002214    112.565297
+     Dummy Baseline  0.501866   0.501866 1.000000 0.668323 0.500000 0.000027    118.885233
+
+3. BEST MODEL AND PARAMETERS
+Best model: Logistic Regression
+Best parameters: {'classifier__C': 5.0}
+Best CV F1: 0.9074074298051071
+
+4. FINAL MODEL EVALUATION
+Model: Logistic Regression
+Accuracy: 0.9060104881000404
+Precision: 0.8997825657244515
+Recall: 0.9146071930882057
+F1: 0.9071343164607414
+ROC_AUC: 0.968913898039099
+
+Confusion Matrix:
+[[4432  507]
+ [ 425 4552]]
+
+5. POSITIVE REVIEW EXPLANATION
+this movie was absolutely wonderful. the acting was excellent and the story was amazing. i really enjoyed it.
+[[6.54472790e-04 9.99345527e-01]]
+[(np.str_('excellent'), 0.07711391827517765), (np.str_('amazing'), 0.06546305863786148), (np.str_('enjoyed'), 0.0642781809264113), (np.str_('wonderful'), 0.06298146234242956), (np.str_('was'), -0.02783778572557604), (np.str_('movie'), -0.015209564901765102), (np.str_('it'), 0.014671923508336671), (np.str_('really'), 0.005583998164220599), (np.str_('absolutely'), 0.0028304271445075543), (np.str_('the'), -0.0021724308645012613)]
+
+6. NEGATIVE REVIEW EXPLANATION
+this movie was terrible and boring. the acting was awful and the story was a complete waste of time.
+[[9.99982660e-01 1.73401963e-05]]
+[(np.str_('awful'), 0.03034147025706976), (np.str_('boring'), 0.029671713734232944), (np.str_('terrible'), 0.02937864657832301), (np.str_('waste'), 0.027390290018974438), (np.str_('and'), -0.01684165795822089), (np.str_('was'), 0.01403374170527045), (np.str_('of'), 0.007566758353545773), (np.str_('the'), -0.006339402592005115), (np.str_('story'), -0.006101303211174399), (np.str_('acting'), 0.005832462126343233)]
+
+7. MIXED REVIEW EXPLANATION
+the acting was excellent and the visuals were beautiful, but the story was boring and the ending was disappointing.
+Prediction: Negative
+[[0.74157263 0.25842737]]
+[(np.str_('boring'), 0.4199972147025758), (np.str_('excellent'), -0.34702322642599676), (np.str_('disappointing'), 0.32746522606190687), (np.str_('beautiful'), -0.12761330714406466), (np.str_('visuals'), -0.076358917233733), (np.str_('ending'), -0.07048004314424909), (np.str_('acting'), 0.062034159504618804), (np.str_('but'), 0.05108523113184403), (np.str_('were'), 0.041092896891226416), (np.str_('was'), -0.03933029468854388)]
+
+8. ERROR ANALYSIS
+Total incorrect predictions: 932
+
+================================================================================
+Error_ID: 1
+Review: the ladies man is a funny movie. there's not much thought behind it, but what do you expect from an snl movie? it's actually better than most snl movies (i.e. superstar or a night at the roxbury) tim meadows and will ferrell were both very funny. chris parnell was also funny in his short scene (one of the funnier ones in the movie). other than that, the rest of the cast is average and is just there to support meadows. i've definitely seen funnier movies, but i've seen dumber ones too. again, it's not exactly a deep movie, but it's good for a few laughs. it was funnier as a skit though. but still, if you're looking for a pretty funny movie, i'd recommend this one. just don't think about it too much, or you'll hate it. rating: 6/10
+Actual: Negative
+Predicted: Positive
+Positive_Probability: 0.9197844612463527
+Supporting_Words: funny, it, and, recommend, still, most, skit
+Opposing_Words: just, laughs, much
+LIME_Local_Fidelity: 0.6369685059431781
+Error_Reason: Pending manual interpretation
+
+================================================================================
+Error_ID: 2
+Review: i saw this on a cantonese vcd with the english subtitles. i thought the story was good but there were times when some of the subcharacters were grossly over-acting. this took away from the film as did the fairly lame musical score, which really irked me throughout the entire movie. if the musical score was improved i could overlook the few overacted scenes. then the film would be much, much better.
+Actual: Positive
+Predicted: Negative
+Positive_Probability: 0.24694071115759608
+Supporting_Words: lame, better, entire, movie, then, would
+Opposing_Words: subtitles, times, throughout, this
+LIME_Local_Fidelity: 0.6174796500455602
+Error_Reason: Pending manual interpretation
+
+================================================================================
+Error_ID: 3
+Review: the comment by "eliz7212-1" hits the proverbial "nail on the head" for this turkey of a program. but it is a hoot to watch william shatner "cavort" and "dance" (yes, the " " marks on the word dance are necessary for what bill does). this show would be a great skit on snl or mad tv - and it does rate a few stars for one viewing, or so, to see shatner, who seems to have taken "camp" to new heights - whether in a role or as himself. but the guy is funny. the girls who are in the cubicle areas with the game data scrolls, will be pretty much out-of-luck when this turkey is canceled - unless there is a revival of the whiskey-a-go-go genre, with a resurrected demand for shapely young women to dance in elevated cages once more. i watched the first contestant, who was annoying, and literally "dumber than a :post," yet through sheer luck, walked away with a quarter mil or so. the second contestant, somewhat more intelligent, but who'd be lucky to gain $1,000 on jeopardy!, got zonked by the card which requires answering a special question - which he didn't know, and thereby left with zilch. this plethora of game shows, which dangle, and sometimes award, large sums to everyday individuals, are admittedly a cheap effort, overall, to attempt to woo viewers. even if the host is well-compensated, and they give away six figures in an average episode, i suppose that the revenue versus costs can be favorable - since you don't have a sitcom cast where several stars are getting six or seven figures, per episode, with some big residual deals as well. but i suspect even the better ones will wear thin before long. this one has already pretty much reached this point. i think his offerings, especially with james spader, and the others on "boston legal" should give us a satisfying quantity of bill shatner's offerings. again, the above rating is simply appropriate to view bill hoot and prance, perhaps one time; that should be sufficient.
+Actual: Negative
+Predicted: Positive
+Positive_Probability: 0.7429045205299062
+Supporting_Words: episode, hoot, satisfying, who
+Opposing_Words: this, turkey, annoying, cheap, attempt, thin
+LIME_Local_Fidelity: 0.3803857421598681
+Error_Reason: Pending manual interpretation
+
+================================================================================
+Error_ID: 4
+Review: anthony perkins and sophia loren are absolutely gorgeous in this ca. 1840 "western". that alone, however doesn't help a ridiculous story, with countless historically incorrect elements. byrl ives is convincing as the 70-something tyrannical patriarch, an egomaniac who swears to see his 100th birthday. his wild dancing at a party he gives for his neighbors will make anyone take notice (this guy is sevety six?). always mumbling bible verses, he demands respect, while driving sons and friends away with his self-righteous rantings and emotional cruelties. the love affair between perkins and loren at first appears absurd, but becomes believable near the end. there is plenty of drama, but not enough to feel good about. clearly written for the stage, this story was dated even when it was filmed. perkins whistles "my bonnie" in the 1840s, although the song wasn't composed until 1882. critics knocking sophia lorens "command of the english language" are rather petty. i found her english flawless and completely audible. as a neapolitan, loren speaks a distinct dialect that often had to be dubbed into "proper italian". her "accent", however, hardly affects how she speaks english. as a first generation german american, i can appreciate the efforts of those who learn english as a second, or even third or fourth language. "desire under the elms" is a drama (or even a tragedy) in the classic sense. for my enjoyment is was missing a logical story and an overall "pay off" for the time invested. fans of the stars won't want to miss it, others, however, tune in at your own risk!
+Actual: Negative
+Predicted: Positive
+Positive_Probability: 0.660638659014586
+Supporting_Words: believable, miss, appreciate, first, plenty, love
+Opposing_Words: ridiculous, absurd, hardly, enough
+LIME_Local_Fidelity: 0.32789498272511175
+Error_Reason: Pending manual interpretation
+
+================================================================================
+Error_ID: 5
+Review: another exquisite taste of what a superhero movie should be after batman:dead end that just helps stimulate our taste buds and leave us wanting more! this is what a real superhero movie should look like and feel like! even tough this is a fanfilm of sorts. the attention to detail, character and action is undeniably real. although this is a limited resources production, it puts to shame big budgeted, star-casted, hyped productions "other" superhero related movies. here the main and supporting characters act and look like they are real life people. finally, a superman that actually looks "super" and looks like the real thing! batman the way it should be, without the flashy rubber-casted , ripped body armor to hide scrawny physiques for over paid actors that don't deliver. i just wish that some sensible warner bros. exec gives the ok to produce a full length adaptation of this jewel. i don't care if it goes to theaters or straight to dvd, i would never get tired of watching it. just the plot itself is worth my hard earned dough for this. hope the "bigwigs" at marvel & dc productions take a look and see what a real well produced superhero movie should look. no more "batman & robin" fiasco, or hulk, daredevil, etc. learn from these small time directors and learn that there shouldn't be any reason to "reinvent" the hero for the movie, just to have it "bomb" in theaters. mr. collora...we need more directors like you!!
+Actual: Positive
+Predicted: Negative
+Positive_Probability: 0.29458687849069476
+Supporting_Words: just, like, looks, no, movie
+Opposing_Words: batman, of, dvd, real, is
+LIME_Local_Fidelity: 0.43525769433265793
+Error_Reason: Pending manual interpretation
+
+================================================================================
+Error_ID: 6
+Review: the problem with so many people watching this movie is the mindset they watch it in. people come looking for a b-grade horror film, or a "so bad it's good" movie. jack frost 2 is neither of these. it is, to put it simply, a very good movie cleverly hidden inside a very bad one. to view it as anything other than a screwball comedy (easily funnier than all three absolutely meritless "scary movies" combined) is to misinterpret the movie on a basic level. it would be like watching shawshank redemption and then complaining that there were no explosions. the premise is simple; the characters from the first movie, haunted by memories of jack frost, take a vacation to a tropical island. a new, improved jack comes after them, now with essentially the powers of hydro-man from spider-man; essentially, he can turn from water to snow easily and quickly, divide himself, multiply himself, and, worst of all, he's managed to grow an immunity to his only former weakness...antifreeze. what's sad about this movie is that the brain dead fans of the first jack frost (a simply horrible movie) can't appreciate the change of tone for the sequel. just as alien was a horror film and aliens was all about action, jack frost was a weak attempt at gimmick horror and jack frost 2 is a cleverly written parody of the gimmick horror genre. most of the entertainment comes the live action actors, who serve admirably. particularly funny among them are ray tooney (playing a caricature of a retired british colonel from the early 1900s), christopher allport (offering an insane, hilarious spin on his wooden performance from the first film), and david allen brooks (taking the once serious role of manners to new, totally bizarre heights). the lack of "memorable quotes" disturbs me. as a horror movie, jack frost 2: revenge of the mutant killer snowman, rates a zero. but you have to understand, it's not a horror movie.
+Actual: Positive
+Predicted: Negative
+Positive_Probability: 0.10866515689921341
+Supporting_Words: bad, worst, wooden, problem, horrible, weak
+Opposing_Words: good, jack, appreciate, hilarious
+LIME_Local_Fidelity: 0.5816297083947923
+Error_Reason: Pending manual interpretation
+
+================================================================================
+Error_ID: 7
+Review: victor mature, as a barely civilized and mostly out of control mountain man and trapper, may be on the poster, but robert preston as a failed union colonel who led his men to get "cut to ribbons" by confederate artillery at shiloh, and is sent to a fort in oregon for his incompetence, has the most interesting part, married to a young and hard to recognize at first anne bancroft. the uncivilized mature lusts for the colonel's wife, giving the film an interesting and even dark subplot which goes so far as to reference coveting another man's wife at one point by james whitmore who plays mature's older and wiser mountain man father figure. directed by anthony mann, this film is lost among his more famous westerns with james stewart, but even so you really don't need the indian menace to make this a film worth seeing, although preston gets to prove his bad judgement as a commanding officer again in a failed expedition to finally bring the indians under submission, in a well staged attack among the forest that quickly turns into a rout.
+Actual: Positive
+Predicted: Negative
+Positive_Probability: 0.48973617772614425
+Supporting_Words: failed, bad, barely, really, giving
+Opposing_Words: preston, stewart, mature, worth, first
+LIME_Local_Fidelity: 0.407811982624
+Error_Reason: Pending manual interpretation
+
+================================================================================
+Error_ID: 8
+Review: soapdish may go down as one of the single most under-rated movies ever made. a stellar, unselfish cast who understood exactly where the movie was going and the roles they played in it. while everyone hammed it up, there was no one-upmanship. kline showed wit and great physical comedy, goldberg and downey knew how to carry on a funny conversation while someone else was talking, i could just go on. do not pass this movie by!
+Actual: Positive
+Predicted: Negative
+Positive_Probability: 0.3875240448868867
+Supporting_Words: was, carry, on, not, single, someone
+Opposing_Words: great, and, stellar, everyone
+LIME_Local_Fidelity: 0.6317473297241563
+Error_Reason: Pending manual interpretation
+
+================================================================================
+Error_ID: 9
+Review: i generally find loretta young hard to take, too concerned with her looks and too ladylike in all the wrong ways. but in this lyrical frank borzage romance, and even though she's playing a low-self-esteem patsy who puts up with entirely too much bullying from paramour spencer tracy, she's direct and honest and irresistible. it's an odd little movie, played mostly in a one-room shack in a hooverville, unusually up-front about the depression yet romantic and idealized. tracy, playing a blustery, hard-to-take "regular guy" who would be an awful chauvinist and bully by today's standards, softens his character's hard edge and almost makes him appealing. there's good supporting work from marjorie rambeau and glenda farrell (who never got as far as she should have), and jo swerling's screenplay is modest and efficient. but the real heroes are borzage, who always liked to dramatize true love in lyrical close-up, and young. you sort of want to slap her and tell her character to wise up, she's too good for this guy, but she's so dewy and persuasive, you contentedly watch their story play out to a satisfying conclusion.
+Actual: Positive
+Predicted: Negative
+Positive_Probability: 0.40879507665640075
+Supporting_Words: awful, this, should, for
+Opposing_Words: today, makes, it, love, satisfying, always
+LIME_Local_Fidelity: 0.5143554603949045
+Error_Reason: Pending manual interpretation
+
+================================================================================
+Error_ID: 10
+Review: i was in 6th grade and this movie aired on pbs during a series called 'wonderworks.' i distinctly remember sitting on a couch watching the movie with tears running down my face at the end. in the film jesse, the main character, forms an unusual friendship with a girl named leslie. due to a very simple, but careless mistake one of the pair dies. at the time, i found the story very powerful, because the fatal mistake is exactly the type of mistake a kid would make and so any kid watching the film will find it very easy to identify with and feel the emotional weight of the tragedy that ensues. last year, i finally tracked down a vhs copy of the show. i probably should have stuck with my memories. watching the show as an adult i was absolutely shocked by what a horribly made film this was. my girlfriend had a similar memory of the movie as well, and she too was pretty sad about how bad the movie was compared to her memories. many adults probably have a good memory of watching this movie when they were kids. i strongly advise that these people leave their memories intact, and avoid seeing this film as an adult.
+Actual: Negative
+Predicted: Positive
+Positive_Probability: 0.7459911032736966
+Supporting_Words: easy, the, powerful, of, simple, tears
+Opposing_Words: mistake, bad, movie, avoid
+LIME_Local_Fidelity: 0.49585395611628125
+Error_Reason: Pending manual interpretation
